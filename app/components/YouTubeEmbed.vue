@@ -1,18 +1,16 @@
 <script setup lang="ts">
 const props = defineProps<{
-  url: string
+  videoId?: string
+  url?: string
   title?: string
   showHeading?: boolean
 }>()
 
-function getYouTubeId(url: string): string | null {
+function parseYouTubeId(url: string): string | null {
   try {
     const u = new URL(url)
-    // youtu.be/ID
     if (u.hostname.includes("youtu.be")) return u.pathname.replace("/", "") || null
-    // youtube.com/watch?v=ID
     if (u.searchParams.get("v")) return u.searchParams.get("v")
-    // youtube.com/embed/ID
     const parts = u.pathname.split("/").filter(Boolean)
     const embedIndex = parts.indexOf("embed")
     if (embedIndex >= 0 && parts[embedIndex + 1]) return parts[embedIndex + 1]
@@ -22,7 +20,7 @@ function getYouTubeId(url: string): string | null {
   }
 }
 
-const videoId = computed(() => getYouTubeId(props.url))
+const videoId = computed(() => props.videoId ?? (props.url ? parseYouTubeId(props.url) : null) ?? null)
 
 const embedSrc = computed(() => {
   if (!videoId.value) return null

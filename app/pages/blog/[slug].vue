@@ -2,10 +2,12 @@
 import { PortableText } from '@portabletext/vue'
 import type { BlogPost } from '~~/types/content'
 import PortableTextImage from '~/components/PortableTextImage.vue'
+import PortableTextYouTube from '~/components/PortableTextYouTube.vue'
 
-const portableTextComponents = {
+const portableTextComponents: any = {
   types: {
     image: PortableTextImage,
+    youtube: PortableTextYouTube,
   },
 }
 
@@ -76,7 +78,7 @@ useSeoMeta({
         <hr class="mb-8 border-black" />
 
         <div
-          v-if="post!.bodyHtml"
+          v-if="post!.bodyHtml?.trim()"
           class="blog-body font-body text-xl leading-relaxed"
           v-html="post!.bodyHtml.replace(/\\r\\n/g, '\n').replace(/\\r/g, '')"
         />

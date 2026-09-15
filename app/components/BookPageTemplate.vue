@@ -13,10 +13,10 @@ const descriptionParagraphs = computed(() => {
 
 const videos = computed(() => {
   if (props.book.videos?.length) return props.book.videos
-  if (!props.book.youtube?.url) return []
+  if (!props.book.youtube?.videoId) return []
 
   return [{
-    url: props.book.youtube.url,
+    url: `https://youtu.be/${props.book.youtube.videoId}`,
     heading: props.book.youtube.title || "Book video"
   }]
 })

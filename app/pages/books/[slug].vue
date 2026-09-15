@@ -35,7 +35,7 @@ const { data: book } = await useAsyncData<Book | null>(
         linkText
       },
       youtube {
-        url,
+        videoId,
         title
       },
       videos[] {

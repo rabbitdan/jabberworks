@@ -18,7 +18,7 @@ export type BuyLink = {
 }
 
 export type YouTube = {
-    url: string // keep as full URL; later you can derive id if needed
+    videoId: string
     title?: string
 }
 

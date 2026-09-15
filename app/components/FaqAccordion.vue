@@ -108,7 +108,7 @@ function isYoutubeBlock(block: FaqAnswerBlock): block is Extract<FaqAnswerBlock,
 
           <YouTubeEmbed
             v-else-if="isYoutubeBlock(block)"
-            :url="block.youtube.url"
+            :video-id="block.youtube.videoId"
             :title="block.youtube.title"
             :show-heading="false"
           />
