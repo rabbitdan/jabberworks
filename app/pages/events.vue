@@ -49,7 +49,7 @@ function todayIso(): string {
 }
 
 usePageSeo(() => ({
-  title: "Sarah — Events",
+  title: "Sarah McIntyre — Events",
   description: "Browse Sarah's upcoming events, appearances, and workshops.",
 }))
 
