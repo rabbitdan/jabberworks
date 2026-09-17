@@ -9,6 +9,7 @@ type FaqPageData = {
   items: FaqItem[]
   seoTitle?: string
   seoDescription?: string
+  ogImage?: { url: string; alt?: string }
 }
 
 const { data: faqPage } = await useAsyncData('faqPage', () =>
@@ -62,17 +63,19 @@ const { data: faqPage } = await useAsyncData('faqPage', () =>
         }
       },
       seoTitle,
-      seoDescription
+      seoDescription,
+      "ogImage": ogImage { url, alt }
     }
   `)
 )
 
 const faqItems = computed(() => faqPage.value?.items ?? [])
 
-useSeoMeta({
-  title: () => faqPage.value?.seoTitle ?? "FAQs",
-  description: () => faqPage.value?.seoDescription ?? "Find quick answers about Sarah's books, resources, events, and how to explore the site.",
-})
+usePageSeo(() => ({
+  title: faqPage.value?.seoTitle || "FAQs",
+  description: faqPage.value?.seoDescription || "Find quick answers about Sarah's books, resources, events, and how to explore the site.",
+  image: faqPage.value?.ogImage?.url,
+}))
 </script>
 
 <template>

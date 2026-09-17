@@ -50,10 +50,10 @@ const pagedPosts = computed(() => {
   return gridPosts.value.slice(start, start + PAGE_SIZE)
 })
 
-useSeoMeta({
+usePageSeo(() => ({
   title: 'Blog',
   description: 'Read the latest posts from the Jabberworks blog.',
-})
+}))
 
 const yearDetails = ref<HTMLDetailsElement | null>(null)
 const tagsDetails = ref<HTMLDetailsElement | null>(null)

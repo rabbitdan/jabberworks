@@ -69,15 +69,19 @@ const { data: page } = await useAsyncData<HomePage>('homepage', () =>
           },
           pageLink
         }
-      }
+      },
+      seoTitle,
+      seoDescription,
+      "ogImage": ogImage { url, alt }
     }
   `)
 )
 
-useSeoMeta({
-  title: "Sarah McIntyre - Artist and Illustrator",
-  description: "Explore Sarah's illustrated books and download activity-sheets sheets."
-})
+usePageSeo(() => ({
+  title: page.value?.seoTitle || "Sarah McIntyre - Artist and Illustrator",
+  description: page.value?.seoDescription || "Explore Sarah's illustrated books and download activity sheets.",
+  image: page.value?.ogImage?.url,
+}))
 </script>
 
 <template>

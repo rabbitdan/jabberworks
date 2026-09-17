@@ -1,17 +1,12 @@
 <script setup lang="ts">
 import type { EditorialPage } from "~~/types/content"
 
-type SanityEditorialPage = EditorialPage & {
-  seoTitle?: string
-  seoDescription?: string
-}
-
 const { $sanity } = useNuxtApp()
 const route = useRoute()
 const slug = route.params.slug as string
 
-const { data: page } = await useAsyncData<SanityEditorialPage | null>(`editorial-${slug}`, () =>
-  $sanity.fetch<SanityEditorialPage | null>(`
+const { data: page } = await useAsyncData<EditorialPage | null>(`editorial-${slug}`, () =>
+  $sanity.fetch<EditorialPage | null>(`
     *[_type == "editorialPage" && slug.current == $slug][0] {
       "hero": hero {
         eyebrow,
@@ -120,7 +115,8 @@ const { data: page } = await useAsyncData<SanityEditorialPage | null>(`editorial
         }
       },
       seoTitle,
-      seoDescription
+      seoDescription,
+      "ogImage": ogImage { url, alt }
     }
   `, { slug })
 )
@@ -129,10 +125,11 @@ if (!page.value) {
   throw createError({ statusCode: 404, statusMessage: "Page not found" })
 }
 
-useSeoMeta({
-  title: () => page.value?.seoTitle,
-  description: () => page.value?.seoDescription,
-})
+usePageSeo(() => ({
+  title: page.value?.seoTitle || page.value?.hero?.title,
+  description: page.value?.seoDescription,
+  image: page.value?.ogImage?.url,
+}))
 </script>
 
 <template>

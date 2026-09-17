@@ -3,6 +3,7 @@ import { PortableText } from '@portabletext/vue'
 import type { BlogPost } from '~~/types/content'
 import PortableTextImage from '~/components/PortableTextImage.vue'
 import PortableTextYouTube from '~/components/PortableTextYouTube.vue'
+import { FEATURED_IMAGE_PROJECTION } from '~/composables/useBlogPosts'
 
 const portableTextComponents: any = {
   types: {
@@ -12,6 +13,7 @@ const portableTextComponents: any = {
 }
 
 const { $sanity } = useNuxtApp()
+const { featuredImageUrl } = useBlogPosts()
 
 const route = useRoute()
 const slug = String(route.params.slug)
@@ -25,10 +27,13 @@ const { data: post } = await useAsyncData<BlogPost | null>(
       title,
       publishedAt,
       excerpt,
-      "featuredImage": featuredImage { url, alt },
+      ${FEATURED_IMAGE_PROJECTION},
       tags,
       bodyHtml,
-      body
+      body,
+      seoTitle,
+      seoDescription,
+      "ogImage": ogImage { url, alt }
     }
   `, { slug })
 )
@@ -47,13 +52,11 @@ function formatPostDate(isoString: string): string {
   return `${month}. ${day}${ordinal}, ${year} at ${time}`
 }
 
-useSeoMeta({
-  title: () => post.value?.title ?? 'Blog Post',
-  description: () => post.value?.excerpt,
-  ogTitle: () => post.value?.title ?? 'Blog Post',
-  ogDescription: () => post.value?.excerpt,
-  ogImage: () => post.value?.featuredImage?.url ?? '',
-})
+usePageSeo(() => ({
+  title: post.value?.seoTitle || post.value?.title || 'Blog Post',
+  description: post.value?.seoDescription || post.value?.excerpt,
+  image: post.value?.ogImage?.url || featuredImageUrl(post.value?.featuredImage, 1200),
+}))
 </script>
 
 <template>

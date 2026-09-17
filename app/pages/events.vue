@@ -48,10 +48,10 @@ function todayIso(): string {
   return new Date().toISOString().slice(0, 10)
 }
 
-useSeoMeta({
+usePageSeo(() => ({
   title: "Sarah — Events",
-  description: "Browse Sarah's upcoming events, appearances, and workshops."
-})
+  description: "Browse Sarah's upcoming events, appearances, and workshops.",
+}))
 
 type SortOrder = "asc" | "desc"
 

@@ -20,10 +20,10 @@ const { data: posts } = await useAsyncData<BlogPostSummary[]>(`blog-tag-${tag}`,
   `, { tag })
 )
 
-useSeoMeta({
-  title: () => `Posts tagged "${tag}"`,
-  description: () => `Blog posts tagged with "${tag}" on the Jabberworks blog.`,
-})
+usePageSeo(() => ({
+  title: `Posts tagged "${tag}"`,
+  description: `Blog posts tagged with "${tag}" on the Jabberworks blog.`,
+}))
 </script>
 
 <template>

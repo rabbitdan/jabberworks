@@ -47,7 +47,10 @@ const { data: book } = await useAsyncData<Book | null>(
         heading,
         "text": pt::text(text)
       },
-      pageLink
+      pageLink,
+      seoTitle,
+      seoDescription,
+      "ogImage": ogImage { url, alt }
     }
   `, { slug })
 )
@@ -56,13 +59,11 @@ if (!book.value) {
   throw createError({ statusCode: 404, statusMessage: "Book not found" })
 }
 
-useSeoMeta({
-  title: () => book.value?.title ?? "Book",
-  description: () => firstParagraph(book.value?.description ?? book.value?.blurb),
-  ogTitle: () => book.value?.title ?? "Book",
-  ogDescription: () => firstParagraph(book.value?.description ?? book.value?.blurb),
-  ogImage: () => book.value?.cover.src ?? ""
-})
+usePageSeo(() => ({
+  title: book.value?.seoTitle || book.value?.title || "Book",
+  description: book.value?.seoDescription || firstParagraph(book.value?.description ?? book.value?.blurb),
+  image: book.value?.ogImage?.url || book.value?.cover.src,
+}))
 </script>
 
 <template>

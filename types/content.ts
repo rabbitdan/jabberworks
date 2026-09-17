@@ -3,6 +3,8 @@ type TextContent = string | string[]
 type Thumbnail = { src: string; alt?: string }
 type Image = { src: string; alt: string }
 type Link = { url: string; external?: boolean }
+type OgImage = { url: string; alt?: string }
+type SeoFields = { seoTitle?: string; seoDescription?: string; ogImage?: OgImage }
 
 export type ActivitySheet = {
     thumb: Thumbnail
@@ -49,7 +51,7 @@ export type Book = {
     videos?: BookVideo[]
     miscPanel?: BookMiscPanel
     seriesSlugs?: string[] // optional: helps build series pages without references
-}
+} & SeoFields
 
 export type BookSeriesSection = {
     _type: "bookSeriesSection"
@@ -185,12 +187,12 @@ export type EditorialPage = {
     hero?: EditorialHero
     sections: EditorialPageSection[]
     comics?: Comic[]
-}
+} & SeoFields
 
 export type HomePage = {
     hero?: EditorialTextImageSection
     seriesSections: BookSeriesSection[]
-}
+} & SeoFields
 
 export type Comic = {
     _type: "comic"
@@ -251,8 +253,8 @@ export type BlogPost = {
     title: string
     publishedAt: string
     excerpt?: string
-    featuredImage?: { url: string; alt?: string }
+    featuredImage?: import("~/composables/useBlogPosts").BlogPostSummary["featuredImage"]
     tags?: string[]
     bodyHtml?: string
     body?: unknown[]
-}
+} & SeoFields

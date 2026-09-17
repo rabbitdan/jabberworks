@@ -22,10 +22,10 @@ const { data: posts } = await useAsyncData<BlogPostSummary[]>(`blog-year-${year}
   `, { yearStart, yearEnd })
 )
 
-useSeoMeta({
-  title: () => `Blog - ${year}`,
-  description: () => `Blog posts from ${year} on the Jabberworks blog.`,
-})
+usePageSeo(() => ({
+  title: `Blog - ${year}`,
+  description: `Blog posts from ${year} on the Jabberworks blog.`,
+}))
 </script>
 
 <template>
