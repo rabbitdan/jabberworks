@@ -156,25 +156,25 @@ onUnmounted(() => document.removeEventListener("click", handleClickOutside))
             </svg>
           </summary>
           <div class="border border-t-0 bg-jw_blue p-3 shadow-md sm:absolute sm:left-0 sm:right-0 sm:top-full sm:z-10">
-            <div class="flex justify-between gap-2.5">
-              <div class="flex gap-2.5">
+            <div class="flex flex-wrap justify-between gap-2.5">
+              <div class="flex flex-wrap gap-2.5">
                 <button
                     v-for="option in timeFilterOptions"
                     :key="option.value"
                     type="button"
-                    class="cursor-pointer rounded-full px-3 py-2"
+                    class="cursor-pointer whitespace-nowrap rounded-full px-3 py-2"
                     :class="timeFilter === option.value ? 'bg-jw_red border-jw_red text-white' : 'bg-white text-black'"
                     @click="setTimeFilter(option.value)"
                 >
                   {{ option.label }}
                 </button>
               </div>
-              <div class="flex gap-2.5">
+              <div class="flex flex-wrap gap-2.5">
                 <button
                     v-for="option in sortOrderOptions"
                     :key="option.value"
                     type="button"
-                    class="cursor-pointer rounded-full px-3 py-2"
+                    class="cursor-pointer whitespace-nowrap rounded-full px-3 py-2"
                     :class="sortOrder === option.value ? 'bg-jw_red border-jw_red text-white' : 'bg-white text-black'"
                     @click="setSortOrder(option.value)"
                 >
