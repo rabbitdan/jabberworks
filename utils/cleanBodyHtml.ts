@@ -79,6 +79,7 @@ export function cleanBodyHtml(html: string): string {
     .replace(/<\/p>(?:\s*<\/p>)+/gi, '</p>')
     .replace(IMG_RE, fixImageAlt)
     .replace(A_OPEN_RE, fixLinkHref)
-    .replace(LINK_RE, (_, open, inner, close) => nameImageLink(open, inner, close))
+    // Typo'd or stripped hrefs leave an uncrawlable <a>; keep the content, drop the wrapper.
+    .replace(LINK_RE, (_, open, inner, close) => getAttr(open, 'href')?.trim() ? nameImageLink(open, inner, close) : inner)
     .replace(IFRAME_RE, iframe => getAttr(iframe, 'title')?.trim() ? iframe : setAttr(iframe, 'title', 'Embedded video'))
 }

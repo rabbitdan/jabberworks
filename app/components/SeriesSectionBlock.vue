@@ -33,14 +33,14 @@ const thumbnailCharacterSrc = computed(() =>
           class="col-span-12 md:col-span-5 lg:col-span-4"
           :class="shouldReverseLayout ? 'md:order-2' : 'md:order-1'"
       >
-        <NuxtLink class="cover flex justify-center" :to="section.cover.url">
+        <component :is="section.cover.url ? 'NuxtLink' : 'div'" class="cover flex justify-center" :to="section.cover.url || undefined">
           <img
               class="object-contain w-full max-w-80 lg:max-w-96 xl:max-w-full"
               :src="coverSrc"
               :alt="section.cover.alt || section.title"
               loading="lazy"
           />
-        </NuxtLink>
+        </component>
       </div>
 
       <div

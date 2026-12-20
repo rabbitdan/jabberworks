@@ -50,7 +50,7 @@ const embedSrc = computed(() => {
     <h2 v-if="props.showHeading !== false" class="text-xl font-semibold">Video</h2>
     <p class="mt-2 text-sm opacity-80">
       Video link is invalid or missing a YouTube id.
-      <a class="underline" :href="url" target="_blank" rel="noreferrer">Open video</a>
+      <a v-if="url" class="underline" :href="url" target="_blank" rel="noreferrer">Open video</a>
     </p>
   </section>
 </template>
