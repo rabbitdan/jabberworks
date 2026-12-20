@@ -10,10 +10,14 @@ const DEFAULT_TITLE = "Sarah McIntyre - Artist and Illustrator"
 const DEFAULT_DESCRIPTION = "Explore Sarah's illustrated books, comics, and activity sheets."
 const DEFAULT_OG_IMAGE = "/artist-mouse.jpg"
 
-export function usePageSeo(getInput: () => PageSeoInput) {
+export function useCanonicalUrl() {
   const route = useRoute()
+  return withSiteUrl(computed(() => route.path))
+}
+
+export function usePageSeo(getInput: () => PageSeoInput) {
   const isErrorPage = !!useError().value
-  const canonical = withSiteUrl(computed(() => route.path))
+  const canonical = useCanonicalUrl()
   const defaultImage = withSiteUrl(DEFAULT_OG_IMAGE)
 
   const ogTitle = () => getInput().title || DEFAULT_TITLE

@@ -57,12 +57,25 @@ function formatPostDate(isoString: string): string {
   return `${month}. ${day}${ordinal}, ${year} at ${time}`
 }
 
+const seoTitle = () => post.value?.seoTitle || postTitle(post.value!)
+const seoDescription = () => post.value?.seoDescription?.trim() || post.value?.excerpt?.trim()
+  || postDescription(post.value?.bodyHtml, post.value?.body)
+
 usePageSeo(() => ({
   type: 'article',
-  title: post.value?.seoTitle || postTitle(post.value!),
-  description: post.value?.seoDescription?.trim() || post.value?.excerpt?.trim()
-    || postDescription(post.value?.bodyHtml, post.value?.body),
+  title: seoTitle(),
+  description: seoDescription(),
   image: post.value?.ogImage?.url || featuredImageUrl(post.value?.featuredImage, 1200),
+}))
+
+useJsonLd((url) => ({
+  "@type": "BlogPosting",
+  headline: seoTitle(),
+  url,
+  datePublished: post.value?.publishedAt,
+  image: post.value?.ogImage?.url || featuredImageUrl(post.value?.featuredImage, 1200),
+  description: seoDescription(),
+  author: { "@type": "Person", name: "Sarah McIntyre" },
 }))
 </script>
 

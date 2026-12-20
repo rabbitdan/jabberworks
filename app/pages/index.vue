@@ -82,6 +82,8 @@ usePageSeo(() => ({
   description: page.value?.seoDescription || "Explore Sarah's illustrated books and download activity sheets.",
   image: page.value?.ogImage?.url,
 }))
+
+useJsonLd((_, home) => sarahPerson(home))
 </script>
 
 <template>

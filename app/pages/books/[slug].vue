@@ -64,6 +64,15 @@ usePageSeo(() => ({
   description: book.value?.seoDescription || firstParagraph(book.value?.description ?? book.value?.blurb),
   image: book.value?.ogImage?.url || book.value?.cover.src,
 }))
+
+useJsonLd((url) => ({
+  "@type": "Book",
+  name: book.value?.title,
+  url,
+  image: book.value?.ogImage?.url || book.value?.cover.src,
+  description: book.value?.seoDescription || firstParagraph(book.value?.description ?? book.value?.blurb),
+  illustrator: { "@type": "Person", name: "Sarah McIntyre" },
+}))
 </script>
 
 <template>

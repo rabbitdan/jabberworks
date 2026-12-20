@@ -130,6 +130,8 @@ usePageSeo(() => ({
   description: page.value?.seoDescription,
   image: page.value?.ogImage?.url,
 }))
+
+useJsonLd((_, home) => (slug === "about" ? sarahPerson(home) : null))
 </script>
 
 <template>
