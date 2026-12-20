@@ -55,6 +55,13 @@ export default defineNuxtConfig({
 
     site: {
         url: siteUrl,
+        trailingSlash: true,
+    },
+
+    app: {
+        head: {
+            htmlAttrs: { lang: "en-GB" },
+        },
     },
 
     nitro: {

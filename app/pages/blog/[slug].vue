@@ -53,6 +53,7 @@ function formatPostDate(isoString: string): string {
 }
 
 usePageSeo(() => ({
+  type: 'article',
   title: post.value?.seoTitle || post.value?.title || 'Blog Post',
   description: post.value?.seoDescription || post.value?.excerpt,
   image: post.value?.ogImage?.url || featuredImageUrl(post.value?.featuredImage, 1200),
