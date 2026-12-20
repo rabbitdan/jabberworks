@@ -8,7 +8,7 @@ export default <Partial<Config>>{
     theme: {
         extend: {
             colors: {
-                jw_red: "#da0000",
+                jw_red: "#cc0000",
                 jw_blue: "#C7EAFF",
                 jw_grey: "#323232",
                 jw_light_grey: "#898989",
