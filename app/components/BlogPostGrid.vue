@@ -8,7 +8,7 @@ withDefaults(defineProps<{
   emptyMessage: 'No posts found.',
 })
 
-const { featuredImageUrl, featuredImageAlt, formatDate } = useBlogPosts()
+const { featuredImageUrl, featuredImageAlt, formatDate, postTitle } = useBlogPosts()
 </script>
 
 <template>
@@ -26,13 +26,13 @@ const { featuredImageUrl, featuredImageAlt, formatDate } = useBlogPosts()
         <img
           v-if="featuredImageUrl(post.featuredImage)"
           :src="featuredImageUrl(post.featuredImage)!"
-          :alt="featuredImageAlt(post.featuredImage, post.title)"
+          :alt="featuredImageAlt(post.featuredImage, postTitle(post))"
           class="inset-0 h-auto max-h-72 w-auto object-contain md:h-full group-hover:-translate-y-4 transition-transform duration-300"
         />
 
         <div class="md:absolute md:bottom-3 md:left-3 md:right-3 bg-jw_red group-hover:bg-jw_blue px-5 py-3">
           <h2 class="font-heading text-xl leading-snug text-jw_blue group-hover:text-jw_red">
-            {{ post.title }}
+            {{ postTitle(post) }}
           </h2>
           <p class="mt-0.5 font-body text-sm uppercase tracking-wide text-white group-hover:text-jw_red">
             {{ formatDate(post.publishedAt) }}

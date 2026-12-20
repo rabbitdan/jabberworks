@@ -5,6 +5,7 @@ import PortableTextImage from '~/components/PortableTextImage.vue'
 import PortableTextYouTube from '~/components/PortableTextYouTube.vue'
 import { FEATURED_IMAGE_PROJECTION } from '~/composables/useBlogPosts'
 import { cleanBodyHtml } from '~~/utils/cleanBodyHtml'
+import { postDescription } from '~~/utils/postDescription'
 
 const portableTextComponents: any = {
   types: {
@@ -14,7 +15,7 @@ const portableTextComponents: any = {
 }
 
 const { $sanity } = useNuxtApp()
-const { featuredImageUrl } = useBlogPosts()
+const { featuredImageUrl, postTitle } = useBlogPosts()
 
 const route = useRoute()
 const slug = String(route.params.slug)
@@ -58,8 +59,9 @@ function formatPostDate(isoString: string): string {
 
 usePageSeo(() => ({
   type: 'article',
-  title: post.value?.seoTitle || post.value?.title || 'Blog Post',
-  description: post.value?.seoDescription || post.value?.excerpt,
+  title: post.value?.seoTitle || postTitle(post.value!),
+  description: post.value?.seoDescription?.trim() || post.value?.excerpt?.trim()
+    || postDescription(post.value?.bodyHtml, post.value?.body),
   image: post.value?.ogImage?.url || featuredImageUrl(post.value?.featuredImage, 1200),
 }))
 </script>
@@ -80,7 +82,7 @@ usePageSeo(() => ({
           <p class="font-body text-sm uppercase tracking-wide text-jw_grey">
             {{ formatPostDate(post!.publishedAt) }}
           </p>
-          <h1 class="mt-2 font-heading text-4xl font-normal">{{ post!.title }}</h1>
+          <h1 class="mt-2 font-heading text-4xl font-normal">{{ postTitle(post!) }}</h1>
         </header>
 
         <hr class="mb-8 border-black" />

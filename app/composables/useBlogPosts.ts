@@ -14,7 +14,7 @@ export interface R2ImageRef {
 
 export interface BlogPostSummary {
   slug: string
-  title: string
+  title?: string | null
   publishedAt: string
   excerpt?: string
   tags?: string[]
@@ -50,5 +50,12 @@ export function useBlogPosts() {
     return `${month}. ${day}${ordinal}, ${year} at ${time}`
   }
 
-  return { featuredImageUrl, featuredImageAlt, formatDate }
+  function postTitle(post: { title?: string | null; publishedAt: string }): string {
+    if (post.title?.trim()) return post.title
+    const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' })
+      .format(new Date(post.publishedAt))
+    return `Blog post, ${date}`
+  }
+
+  return { featuredImageUrl, featuredImageAlt, formatDate, postTitle }
 }

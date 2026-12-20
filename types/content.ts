@@ -250,9 +250,9 @@ export type FaqItem = {
 export type BlogPost = {
     _type: "blogPost"
     slug: string
-    title: string
+    title?: string | null
     publishedAt: string
-    excerpt?: string
+    excerpt?: string | null
     featuredImage?: import("~/composables/useBlogPosts").BlogPostSummary["featuredImage"]
     tags?: string[]
     bodyHtml?: string

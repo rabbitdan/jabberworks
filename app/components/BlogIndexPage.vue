@@ -6,7 +6,7 @@ import { FEATURED_IMAGE_PROJECTION } from '~/composables/useBlogPosts'
 const props = defineProps<{ page: number }>()
 
 const { $sanity } = useNuxtApp()
-const { featuredImageUrl, featuredImageAlt, formatDate } = useBlogPosts()
+const { featuredImageUrl, featuredImageAlt, formatDate, postTitle } = useBlogPosts()
 
 const PAGE_SIZE = 12
 
@@ -142,12 +142,12 @@ onUnmounted(() => document.removeEventListener("click", handleClickOutside))
           <img
             v-if="featuredImageUrl(heroPost.featuredImage, 1200)"
             :src="featuredImageUrl(heroPost.featuredImage, 1200)!"
-            :alt="featuredImageAlt(heroPost.featuredImage, heroPost.title)"
+            :alt="featuredImageAlt(heroPost.featuredImage, postTitle(heroPost))"
             class="h-auto max-h-[28rem] max-w-full w-auto object-contain lg:h-full transition-transform duration-300 group-hover:-translate-y-4"
           />
           <div class="bg-jw_red lg:absolute lg:bottom-12 lg:left-64 lg:right-3 px-8 py-5 group-hover:bg-jw_blue">
             <h2 class="font-heading text-3xl leading-snug text-jw_blue group-hover:text-jw_red">
-              {{ heroPost.title }}
+              {{ postTitle(heroPost) }}
             </h2>
             <p class="mt-0.5 font-body text-sm uppercase tracking-wide text-white group-hover:text-jw_red">
               {{ formatDate(heroPost.publishedAt) }}
