@@ -5,6 +5,7 @@ import PortableTextImage from '~/components/PortableTextImage.vue'
 import PortableTextYouTube from '~/components/PortableTextYouTube.vue'
 import { FEATURED_IMAGE_PROJECTION } from '~/composables/useBlogPosts'
 import { cleanBodyHtml } from '~~/utils/cleanBodyHtml'
+import { tagSlug } from '~~/utils/tagSlug'
 import { postDescription } from '~~/utils/postDescription'
 
 const portableTextComponents: any = {
@@ -116,7 +117,7 @@ useJsonLd((url) => ({
           <NuxtLink
             v-for="tag in post!.tags"
             :key="tag"
-            :to="`/blog/tags/${tag}`"
+            :to="`/blog/tags/${tagSlug(tag)}`"
             class="rounded-full bg-white px-5 py-2 font-body text-xl hover:bg-jw_red hover:text-white transition-colors"
           >
             {{ tag }}

@@ -1,15 +1,24 @@
 <script setup lang="ts">
 import type { BlogPostSummary } from '~/composables/useBlogPosts'
 import { FEATURED_IMAGE_PROJECTION } from '~/composables/useBlogPosts'
+import { tagSlug } from '~~/utils/tagSlug'
 
 const { $sanity } = useNuxtApp()
 
 const route = useRoute()
-const tag = String(route.params.tag)
+const slug = String(route.params.tag)
 
-const { data: posts } = await useAsyncData<BlogPostSummary[]>(`blog-tag-${tag}`, () =>
+// Sanity can't slugify in GROQ, so resolve the slug to its (possibly several, case-variant) tags first.
+const { data: matchedTags } = await useAsyncData<string[]>(`blog-tag-names-${slug}`, async () => {
+  const all = await $sanity.fetch<string[]>(`array::unique(*[_type == "blogPost" && defined(tags)].tags[])`)
+  return all.filter(t => tagSlug(t) === slug)
+})
+if (!matchedTags.value?.length) throw createError({ statusCode: 404, statusMessage: 'Tag not found', fatal: true })
+const tag = matchedTags.value[0]!
+
+const { data: posts } = await useAsyncData<BlogPostSummary[]>(`blog-tag-${slug}`, () =>
   $sanity.fetch<BlogPostSummary[]>(`
-    *[_type == "blogPost" && $tag in tags] | order(publishedAt desc) {
+    *[_type == "blogPost" && count(tags[@ in $tags]) > 0] | order(publishedAt desc) {
       "slug": slug.current,
       title,
       publishedAt,
@@ -17,7 +26,7 @@ const { data: posts } = await useAsyncData<BlogPostSummary[]>(`blog-tag-${tag}`,
       tags,
       ${FEATURED_IMAGE_PROJECTION}
     }
-  `, { tag })
+  `, { tags: matchedTags.value })
 )
 
 usePageSeo(() => ({

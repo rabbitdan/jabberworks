@@ -2,6 +2,7 @@
 import { onMounted, onUnmounted } from "vue"
 import type { BlogPostSummary } from '~/composables/useBlogPosts'
 import { FEATURED_IMAGE_PROJECTION } from '~/composables/useBlogPosts'
+import { tagSlug } from '~~/utils/tagSlug'
 
 const props = defineProps<{ page: number }>()
 
@@ -39,7 +40,7 @@ if (props.page > 1 && props.page > totalPages) {
 
 const availableYears = computed(() => (data.value?.years ?? []).map(Number).sort((a, b) => b - a))
 
-const availableTags = computed(() => [...(data.value?.tags ?? [])].sort((a, b) => a.localeCompare(b)))
+const availableTags = computed(() => [...new Map((data.value?.tags ?? []).map(t => [tagSlug(t), t])).values()].sort((a, b) => a.localeCompare(b)))
 
 const heroPost = computed(() => (props.page === 1 ? data.value?.posts[0] : null) ?? null)
 
@@ -124,7 +125,7 @@ onUnmounted(() => document.removeEventListener("click", handleClickOutside))
             <NuxtLink
               v-for="tag in availableTags"
               :key="tag"
-              :to="`/blog/tags/${tag}`"
+              :to="`/blog/tags/${tagSlug(tag)}`"
               class="cursor-pointer rounded-full px-3 py-2 bg-white text-black hover:bg-jw_red hover:text-white transition-colors"
             >
               {{ tag }}
