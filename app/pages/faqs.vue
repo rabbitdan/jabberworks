@@ -79,7 +79,7 @@ usePageSeo(() => ({
 </script>
 
 <template>
-  <main class="container mx-auto px-6 py-16 sm:py-20">
+  <div class="container mx-auto px-6 py-16 sm:py-20">
     <header class="max-w-2xl">
       <h1 class="mt-3 text-4xl tracking-tight text-gray-950 sm:text-5xl">
         {{ faqPage?.title ?? "FAQs" }}
@@ -93,5 +93,5 @@ usePageSeo(() => ({
     <section class="mt-10 sm:mt-12" aria-label="Frequently asked questions">
       <FaqAccordion :items="faqItems" :single="true" />
     </section>
-  </main>
+  </div>
 </template>

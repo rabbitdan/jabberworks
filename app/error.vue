@@ -37,8 +37,12 @@ usePageSeo(() => ({ title: heading.value }))
 
 <template>
   <div class="flex min-h-screen flex-col">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:underline"
+    >Skip to main content</a>
     <TheHeader />
-    <main class="container mx-auto flex flex-1 flex-col items-center px-6 py-16 text-center sm:py-20">
+    <main id="main-content" tabindex="-1" class="container mx-auto flex flex-1 flex-col items-center px-6 py-16 text-center sm:py-20">
       <img v-if="imageSrc" :src="imageSrc" :alt="page?.image?.alt ?? ''" class="mb-8 w-full max-w-md" />
       <h1 class="text-4xl md:text-6xl">{{ heading }}</h1>
       <p v-if="text" class="mt-4 text-base leading-7">{{ text }}</p>

@@ -11,7 +11,7 @@ const blurbParagraphs = computed(() => toParagraphs(props.series.blurb))
 </script>
 
 <template>
-  <main class="mx-auto max-w-5xl p-6">
+  <div class="mx-auto max-w-5xl p-6">
     <header class="flex flex-col gap-6 md:flex-row md:items-start">
       <div class="h-32 w-32 overflow-hidden bg-black/5">
         <img
@@ -41,5 +41,5 @@ const blurbParagraphs = computed(() => toParagraphs(props.series.blurb))
     </header>
 
     <BookGrid :books="featuredBooks" heading="Featured books" />
-  </main>
+  </div>
 </template>

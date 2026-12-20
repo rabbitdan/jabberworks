@@ -35,7 +35,7 @@ useHead(computed(() => {
 
 <template>
   <div class="w-full">
-    <main class="mx-auto container px-6 py-8 md:py-12">
+    <div class="mx-auto container px-6 py-8 md:py-12">
     <header class="mt-6 grid gap-8 bg-white bg-opacity-90 p-6 md:grid-cols-[minmax(0,320px)_1fr] md:p-8">
       <div class="overflow-hidden">
         <img
@@ -83,6 +83,6 @@ useHead(computed(() => {
         <p v-for="(paragraph, index) in miscParagraphs" :key="index">{{ paragraph }}</p>
       </div>
     </section>
-    </main>
+    </div>
   </div>
 </template>

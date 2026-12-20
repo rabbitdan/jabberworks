@@ -90,6 +90,7 @@ usePageSeo(() => ({
       <EditorialTextImageSectionBlock
         v-if="page?.hero"
         :section="page.hero"
+        heading-level="h1"
         class="mt-10"
       />
     </div>

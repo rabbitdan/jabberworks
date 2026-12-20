@@ -15,7 +15,7 @@ function resolveColumn(column: EditorialTwoColumnSection["left"]) {
   return {
     title: column.title,
     videoId: youtube ? extractVideoId(youtube.url) : null,
-    youtubeTitle: youtube?.title,
+    youtubeTitle: column.title || youtube?.title,
     paragraphs: "paragraphs" in column ? column.paragraphs : [],
   }
 }

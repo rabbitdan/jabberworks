@@ -4,6 +4,7 @@ import type { SanityImageSource } from '@sanity/image-url'
 
 const props = defineProps<{
   section: EditorialTextImageSection
+  headingLevel?: "h1" | "h2"
 }>()
 
 const { urlFor } = useSanityImage()
@@ -60,9 +61,9 @@ function getTextClasses(section: EditorialTextImageSection) {
       <p v-if="props.section.eyebrow" class="text-sm uppercase">
         {{ props.section.eyebrow }}
       </p>
-      <h2 v-if="props.section.title" class="mt-3 text-3xl">
+      <component :is="props.headingLevel ?? 'h2'" v-if="props.section.title" class="mt-3 text-3xl">
         {{ props.section.title }}
-      </h2>
+      </component>
       <div class="mt-4 space-y-4 text-base leading-7">
         <RichParagraphs :paragraphs="props.section.paragraphs" />
       </div>

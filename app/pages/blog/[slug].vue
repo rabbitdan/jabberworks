@@ -61,7 +61,7 @@ usePageSeo(() => ({
 </script>
 
 <template>
-  <main class="container px-6 py-8 md:py-12">
+  <div class="container px-6 py-8 md:py-12">
     <div class="mx-auto max-w-3xl">
 
       <NuxtLink to="/blog"
@@ -73,7 +73,7 @@ usePageSeo(() => ({
 
       <article>
         <header class="mb-6">
-          <p class="font-body text-sm uppercase tracking-wide text-jw_light_grey">
+          <p class="font-body text-sm uppercase tracking-wide text-jw_grey">
             {{ formatPostDate(post!.publishedAt) }}
           </p>
           <h1 class="mt-2 font-heading text-4xl font-normal">{{ post!.title }}</h1>
@@ -106,7 +106,7 @@ usePageSeo(() => ({
       </div>
 
     </div>
-  </main>
+  </div>
 </template>
 
 <style scoped>

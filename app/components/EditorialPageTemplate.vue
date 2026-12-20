@@ -41,10 +41,11 @@ function isSplitStackSection(section: EditorialPage["sections"][number]): sectio
     <EditorialHeroBlock v-if="page.hero" :hero="page.hero" />
 
     <div class="flex flex-col gap-12 md:gap-16">
-      <template v-for="section in page.sections" :key="section.id">
+      <template v-for="(section, index) in page.sections" :key="section.id">
         <EditorialTextImageSectionBlock
           v-if="isTextImageSection(section)"
           :section="section"
+          :heading-level="index === 0 && !page.hero?.title ? 'h1' : 'h2'"
         />
 
         <EditorialFeatureImageSectionBlock
