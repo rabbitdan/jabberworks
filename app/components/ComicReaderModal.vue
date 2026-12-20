@@ -19,7 +19,7 @@ const emit = defineEmits<{
   close: []
 }>()
 
-const rootRef = ref<HTMLElement | null>(null)
+const rootRef = ref<HTMLDialogElement | null>(null)
 let splide: SplideInstance | null = null
 
 const loadSplide = async () => {
@@ -65,35 +65,28 @@ const mountCarousel = async () => {
   splide.mount()
 }
 
-const onKeydown = (event: KeyboardEvent) => {
-  if (event.key === "Escape") {
-    emit("close")
-  }
-}
-
 onMounted(async () => {
   document.body.style.overflow = "hidden"
-  window.addEventListener("keydown", onKeydown)
+  rootRef.value?.showModal()
   await nextTick()
   await mountCarousel()
 })
 
 onBeforeUnmount(() => {
   document.body.style.overflow = ""
-  window.removeEventListener("keydown", onKeydown)
   splide?.destroy(true)
 })
 </script>
 
 <template>
   <Teleport to="body">
-    <div
+    <!-- Full-viewport transparent dialog, so clicks outside the panel land on it; the dimmed blur is its ::backdrop -->
+    <dialog
       ref="rootRef"
-      class="fixed inset-0 z-[60] grid place-items-center bg-slate-900/70 p-4 backdrop-blur-md"
-      role="dialog"
-      aria-modal="true"
+      class="m-0 h-full max-h-none w-full max-w-none place-items-center bg-transparent p-4 open:grid backdrop:bg-slate-900/70 backdrop:backdrop-blur-md"
       :aria-label="`${comic.title} comic reader`"
-      @click.self="emit('close')"
+      @click.self="rootRef?.close()"
+      @close="emit('close')"
     >
       <div
         class="max-h-[97vh] w-full max-w-[1100px] overflow-auto p-4 shadow-[0_30px_80px_rgba(15,23,42,0.28)] md:max-h-[90vh] md:p-5 bg-white"
@@ -107,8 +100,8 @@ onBeforeUnmount(() => {
 
           <button
             type="button"
-            class="w-full shrink-0 px-4 py-3 font-bold text-white md:w-auto"
-            @click="emit('close')"
+            class="w-full shrink-0 bg-jw_red px-4 py-3 font-bold text-white hover:bg-jw_blue hover:text-jw_red md:w-auto"
+            @click="rootRef?.close()"
           >
             Close
           </button>
@@ -126,7 +119,7 @@ onBeforeUnmount(() => {
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
   </Teleport>
 </template>
 
