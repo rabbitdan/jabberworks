@@ -4,6 +4,7 @@ import type { BlogPost } from '~~/types/content'
 import PortableTextImage from '~/components/PortableTextImage.vue'
 import PortableTextYouTube from '~/components/PortableTextYouTube.vue'
 import { FEATURED_IMAGE_PROJECTION } from '~/composables/useBlogPosts'
+import { cleanBodyHtml } from '~~/utils/cleanBodyHtml'
 
 const portableTextComponents: any = {
   types: {
@@ -35,7 +36,10 @@ const { data: post } = await useAsyncData<BlogPost | null>(
       seoDescription,
       "ogImage": ogImage { url, alt }
     }
-  `, { slug })
+  `, { slug }),
+  {
+    transform: (p) => (p?.bodyHtml ? { ...p, bodyHtml: cleanBodyHtml(p.bodyHtml) } : p),
+  }
 )
 
 if (!post.value) {
@@ -84,7 +88,7 @@ usePageSeo(() => ({
         <div
           v-if="post!.bodyHtml?.trim()"
           class="blog-body font-body text-xl leading-relaxed"
-          v-html="post!.bodyHtml.replace(/\\r\\n/g, '\n').replace(/\\r/g, '')"
+          v-html="post!.bodyHtml"
         />
         <div v-else-if="post!.body" class="blog-body font-body text-xl leading-relaxed">
           <PortableText :value="(post!.body as any)" :components="portableTextComponents" />
