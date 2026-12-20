@@ -4,6 +4,7 @@ import { toParagraphs } from "~~/utils/paragraphs"
 
 const props = defineProps<{
   section: EditorialFeatureImageSection
+  priority?: boolean
 }>()
 
 const featurePositionClasses: Record<NonNullable<EditorialFeatureImageSection["textPosition"]>, string> = {
@@ -25,7 +26,8 @@ function getFeatureTextPosition(section: EditorialFeatureImageSection) {
       class="h-[26rem] w-full object-cover md:h-[34rem] lg:h-[48rem]"
       :src="props.section.image.src"
       :alt="props.section.image.alt"
-      loading="lazy"
+      :loading="props.priority ? 'eager' : 'lazy'"
+      :fetchpriority="props.priority ? 'high' : undefined"
     />
     <div class="absolute inset-0" />
 

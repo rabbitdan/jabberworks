@@ -46,11 +46,13 @@ function isSplitStackSection(section: EditorialPage["sections"][number]): sectio
           v-if="isTextImageSection(section)"
           :section="section"
           :heading-level="index === 0 && !page.hero?.title ? 'h1' : 'h2'"
+          :priority="index === 0"
         />
 
         <EditorialFeatureImageSectionBlock
           v-else-if="isFeatureImageSection(section)"
           :section="section"
+          :priority="index === 0"
         />
 
         <EditorialCalloutSectionBlock

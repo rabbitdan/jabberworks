@@ -93,6 +93,7 @@ useJsonLd((_, home) => sarahPerson(home))
         v-if="page?.hero"
         :section="page.hero"
         heading-level="h1"
+        priority
         class="mt-10"
       />
     </div>

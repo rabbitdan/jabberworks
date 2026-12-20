@@ -5,6 +5,7 @@ import type { SanityImageSource } from '@sanity/image-url'
 const props = defineProps<{
   section: EditorialTextImageSection
   headingLevel?: "h1" | "h2"
+  priority?: boolean
 }>()
 
 const { urlFor } = useSanityImage()
@@ -51,7 +52,8 @@ function getTextClasses(section: EditorialTextImageSection) {
           class="h-full w-full object-cover"
           :src="imageSrc"
           :alt="props.section.image.alt"
-          loading="lazy"
+          :loading="props.priority ? 'eager' : 'lazy'"
+          :fetchpriority="props.priority ? 'high' : undefined"
         />
         <ImageCredit :credit="props.section.image.photographerCredit" />
       </div>
