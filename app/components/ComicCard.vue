@@ -7,6 +7,8 @@ const props = defineProps<{
   last?: boolean
 }>()
 
+const { imageAttrs } = useSanityImage()
+
 const blurbParagraphs = computed(() => toParagraphs(props.comic.blurb))
 
 defineEmits<{
@@ -18,7 +20,7 @@ defineEmits<{
   <article class="comic-card grid grid-cols-1 md:grid-cols-6 gap-10 items-center my-20">
     <div class="comic-card__media col-span-2">
       <img
-        :src="comic.thumbnail.src"
+        v-bind="imageAttrs(comic.thumbnail, { widths: [384, 768], sizes: '384px' })"
         :alt="comic.thumbnail.alt || comic.title"
         loading="lazy"
         class="comic-card__image block w-96 h-auto object-cover border border-black"

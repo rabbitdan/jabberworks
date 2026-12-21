@@ -65,12 +65,14 @@ const { data: page } = await useAsyncData<EditorialPage | null>(`editorial-${slu
         "primaryImage": primaryImage {
           "src": asset->url,
           alt,
-          photographerCredit
+          photographerCredit,
+          "sanityImage": @
         },
         "secondaryImage": secondaryImage {
           "src": asset->url,
           alt,
-          photographerCredit
+          photographerCredit,
+          "sanityImage": @
         },
         "left": left {
           title,
@@ -105,7 +107,10 @@ const { data: page } = await useAsyncData<EditorialPage | null>(`editorial-${slu
         title,
         "thumbnail": thumbnail[0] {
           "src": coalesce(asset->url, url),
-          "alt": alt
+          "alt": alt,
+          width,
+          height,
+          "sanityImage": select(defined(asset) => @)
         },
         "blurb": pt::text(blurb),
         ctaLabel,

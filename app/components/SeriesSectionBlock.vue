@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { BookSeriesSection, Book } from "~~/types/content"
-import type { SanityImageSource } from '@sanity/image-url'
 const props = defineProps<{
   section: BookSeriesSection
   featuredBooks: Book[]
@@ -9,18 +8,16 @@ const props = defineProps<{
 
 const shouldReverseLayout = computed(() => props.loopIndex % 2 === 1)
 
-const { urlFor } = useSanityImage()
-const coverSrc = computed(() =>
-  props.section.cover.sanityImage
-    ? urlFor(props.section.cover.sanityImage as SanityImageSource).width(800).auto('format').url()
-    : props.section.cover.src
+const { imageAttrs } = useSanityImage()
+const coverAttrs = computed(() =>
+  imageAttrs(props.section.cover, { widths: [400, 800], sizes: "(min-width: 1024px) 384px, 320px" })
 )
 
-const thumbnailCharacterSrc = computed(() =>
-  props.section.thumbnailCharacter.sanityImage
-    ? urlFor(props.section.thumbnailCharacter.sanityImage as SanityImageSource).auto('format').url()
-    : props.section.thumbnailCharacter.src
-)
+// thumbnailCharacter.height is a Tailwind class, so pass only src + sanityImage
+const thumbnailCharacterAttrs = computed(() => {
+  const { src, sanityImage } = props.section.thumbnailCharacter
+  return imageAttrs({ src, sanityImage }, { widths: [600] })
+})
 </script>
 
 <template>
@@ -36,7 +33,7 @@ const thumbnailCharacterSrc = computed(() =>
         <component :is="section.cover.url ? 'NuxtLink' : 'div'" class="cover flex justify-center" :to="section.cover.url || undefined">
           <img
               class="object-contain w-full max-w-80 lg:max-w-96 xl:max-w-full"
-              :src="coverSrc"
+              v-bind="coverAttrs"
               :alt="section.cover.alt || section.title"
               loading="lazy"
           />
@@ -58,7 +55,7 @@ const thumbnailCharacterSrc = computed(() =>
           <img
               class="w-auto object-cover"
               :class="section.thumbnailCharacter.height ?? 'h-36'"
-              :src="thumbnailCharacterSrc"
+              v-bind="thumbnailCharacterAttrs"
               :alt="section.thumbnailCharacter.alt || section.title"
               loading="lazy"
           />

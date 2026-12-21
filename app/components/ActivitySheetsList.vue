@@ -6,6 +6,8 @@ defineProps<{
   sheets: ActivitySheet[]
   heading?: string
 }>()
+
+const { imageAttrs } = useSanityImage()
 </script>
 
 <template>
@@ -25,7 +27,7 @@ defineProps<{
           <div class="h-20 w-20 shrink-0 overflow-hidden">
             <img
                 class="h-full w-full object-cover"
-                :src="s.thumb.src"
+                v-bind="imageAttrs(s.thumb, { widths: [160] })"
                 :alt="s.thumb.alt || ''"
                 loading="lazy"
             />

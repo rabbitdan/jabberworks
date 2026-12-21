@@ -6,6 +6,7 @@ const props = defineProps<{
   single?: boolean
 }>()
 
+const { imageAttrs } = useSanityImage()
 const detailsRefs = ref<HTMLDetailsElement[]>([])
 
 function onToggle(toggledIndex: number) {
@@ -88,7 +89,7 @@ function isYoutubeBlock(block: FaqAnswerBlock): block is Extract<FaqAnswerBlock,
               class="block"
             >
               <img
-                :src="block.image.src"
+                v-bind="imageAttrs(block.image, { widths: [480, 960], sizes: '(min-width: 768px) 480px, 50vw' })"
                 :alt="block.image.alt"
                 class="w-1/2"
                 loading="lazy"
@@ -96,7 +97,7 @@ function isYoutubeBlock(block: FaqAnswerBlock): block is Extract<FaqAnswerBlock,
             </a>
             <img
               v-else
-              :src="block.image.src"
+              v-bind="imageAttrs(block.image, { widths: [480, 960], sizes: '(min-width: 768px) 480px, 50vw' })"
               :alt="block.image.alt"
               class="w-1/2"
               loading="lazy"

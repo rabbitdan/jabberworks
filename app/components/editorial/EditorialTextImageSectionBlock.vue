@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { EditorialTextImageSection } from "~~/types/content"
-import type { SanityImageSource } from '@sanity/image-url'
 
 const props = defineProps<{
   section: EditorialTextImageSection
@@ -8,11 +7,9 @@ const props = defineProps<{
   priority?: boolean
 }>()
 
-const { urlFor } = useSanityImage()
-const imageSrc = computed(() =>
-  props.section.image.sanityImage
-    ? urlFor(props.section.image.sanityImage as SanityImageSource).auto('format').url()
-    : props.section.image.src
+const { imageAttrs } = useSanityImage()
+const imgAttrs = computed(() =>
+  imageAttrs(props.section.image, { widths: [640, 960, 1280], sizes: "(min-width: 768px) 50vw, 100vw" })
 )
 
 const splitWidthClasses: Record<NonNullable<EditorialTextImageSection["imageWidth"]>, string> = {
@@ -50,7 +47,7 @@ function getTextClasses(section: EditorialTextImageSection) {
       <div class="relative overflow-hidden">
         <img
           class="h-full w-full object-cover"
-          :src="imageSrc"
+          v-bind="imgAttrs"
           :alt="props.section.image.alt"
           :loading="props.priority ? 'eager' : 'lazy'"
           :fetchpriority="props.priority ? 'high' : undefined"

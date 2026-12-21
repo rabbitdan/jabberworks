@@ -4,6 +4,9 @@ import type { EditorialSplitStackSection } from "~~/types/content"
 defineProps<{
   section: EditorialSplitStackSection
 }>()
+
+const { imageAttrs } = useSanityImage()
+const imgOptions = { widths: [480, 800, 1200], sizes: "(min-width: 1024px) 50vw, 100vw" }
 </script>
 
 <template>
@@ -11,7 +14,7 @@ defineProps<{
     <div class="relative h-full">
       <img
         class="h-full w-full object-cover"
-        :src="section.primaryImage.src"
+        v-bind="imageAttrs(section.primaryImage, imgOptions)"
         :alt="section.primaryImage.alt"
         loading="lazy"
       />
@@ -31,7 +34,7 @@ defineProps<{
       <div class="relative self-end overflow-hidden">
         <img
           class="h-full w-full object-cover"
-          :src="section.secondaryImage.src"
+          v-bind="imageAttrs(section.secondaryImage, imgOptions)"
           :alt="section.secondaryImage.alt"
           loading="lazy"
         />

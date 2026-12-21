@@ -21,6 +21,9 @@ const videos = computed(() => {
   }]
 })
 
+const { imageAttrs } = useSanityImage()
+const coverAttrs = computed(() => imageAttrs(props.book.cover, { widths: [320, 640], sizes: "320px" }))
+
 const miscParagraphs = computed(() => toParagraphs(props.book.miscPanel?.text))
 
 useHead(computed(() => {
@@ -40,7 +43,7 @@ useHead(computed(() => {
       <div class="overflow-hidden">
         <img
           class="h-full w-full object-cover"
-          :src="book.cover.src"
+          v-bind="coverAttrs"
           :alt="book.cover.alt || book.title"
         />
       </div>

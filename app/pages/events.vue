@@ -26,7 +26,10 @@ const { data: events } = await useAsyncData<Event[]>('events', () =>
       links[] { label, url },
       "images": images[] {
         "src": coalesce(asset->url, url),
-        alt
+        alt,
+        width,
+        height,
+        "sanityImage": select(defined(asset) => @)
       },
       "sessions": sessions[] {
         title,

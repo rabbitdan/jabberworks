@@ -28,6 +28,10 @@ const embedSrc = computed(() => {
   // modestbranding etc is optional; keep minimal
   return `${base}?rel=0`
 })
+
+// Facade: the player loads ~hundreds of KB of JS/CSS, so only mount the iframe on click.
+const playing = ref(false)
+const thumbnailSrc = computed(() => `https://i.ytimg.com/vi/${videoId.value}/hqdefault.jpg`)
 </script>
 
 <template>
@@ -35,14 +39,36 @@ const embedSrc = computed(() => {
     <h2 v-if="props.showHeading !== false" class="text-xl font-semibold">Video</h2>
     <div :class="props.showHeading === false ? 'aspect-video w-full overflow-hidden bg-black/5' : 'mt-3 aspect-video w-full overflow-hidden rounded-2xl bg-black/5'">
       <iframe
+          v-if="playing"
           class="h-full w-full"
-          :src="embedSrc"
+          :src="`${embedSrc}&autoplay=1`"
           :title="title || 'YouTube video'"
-          loading="lazy"
           referrerpolicy="strict-origin-when-cross-origin"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen
       />
+      <button
+          v-else
+          type="button"
+          class="group relative block h-full w-full"
+          :aria-label="`Play video: ${title || 'YouTube video'}`"
+          @click="playing = true"
+      >
+        <img
+            class="h-full w-full object-cover"
+            :src="thumbnailSrc"
+            alt=""
+            width="480"
+            height="360"
+            loading="lazy"
+        />
+        <span
+            class="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-dashed border-jw_red bg-jw_blue text-jw_red group-hover:bg-jw_red group-hover:text-jw_blue"
+            aria-hidden="true"
+        >
+          <svg viewBox="0 0 24 24" class="ml-1 h-7 w-7 fill-current"><path d="M8 5v14l11-7z" /></svg>
+        </span>
+      </button>
     </div>
   </section>
 

@@ -1,7 +1,8 @@
 // Shared primitives
 type TextContent = string | string[]
-type Thumbnail = { src: string; alt?: string }
-type Image = { src: string; alt: string }
+type SanityImageFields = { width?: number; height?: number; sanityImage?: unknown }
+type Thumbnail = { src: string; alt?: string } & SanityImageFields
+type Image = { src: string; alt: string } & SanityImageFields
 type Link = { url: string; external?: boolean }
 type OgImage = { url: string; alt?: string }
 type SeoFields = { seoTitle?: string; seoDescription?: string; ogImage?: OgImage }
@@ -59,7 +60,7 @@ export type BookSeriesSection = {
     title: string
     blurb?: RichTextParagraph[]
     cover: Thumbnail & { url?: string; sanityImage?: unknown }
-    thumbnailCharacter: Thumbnail & { height?: string; sanityImage?: unknown }
+    thumbnailCharacter: Omit<Thumbnail, "height"> & { height?: string }
     cta?: {
         text: string
         url: string

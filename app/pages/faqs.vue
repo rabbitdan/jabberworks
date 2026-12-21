@@ -57,7 +57,8 @@ const { data: faqPage } = await useAsyncData('faqPage', () =>
             "src": asset->url,
             alt,
             href,
-            caption
+            caption,
+            "sanityImage": @
           },
           youtube
         }

@@ -28,7 +28,8 @@ const { data: book } = await useAsyncData<Book | null>(
       activitySheets[] {
         "thumb": {
           "src": thumb.asset->url,
-          "alt": thumb.alt
+          "alt": thumb.alt,
+          "sanityImage": thumb
         },
         "pdfUrl": pdfUrl.asset->url,
         title,

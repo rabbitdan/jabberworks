@@ -50,7 +50,6 @@ export default defineNuxtConfig({
 
     css: [
         "~~/assets/css/main.css",
-        "~~/assets/css/splide.min.css"
     ],
 
     site: {

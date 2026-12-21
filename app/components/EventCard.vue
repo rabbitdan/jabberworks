@@ -8,6 +8,7 @@ const props = defineProps<{
 }>()
 
 const { event } = toRefs(props)
+const { imageAttrs } = useSanityImage()
 
 const eventUrl = computed(() => event.value.url ?? event.value.links?.[0]?.url ?? null)
 const eventImages = computed(() => event.value.images ?? [])
@@ -124,7 +125,7 @@ const galleryColumnsClass = computed(() => {
       <img
         v-for="(image, index) in eventImages"
         :key="`${event.title}-${event.dateStart}-${index}`"
-        :src="image.src"
+        v-bind="imageAttrs(image, { widths: [600, 1200], sizes: '(min-width: 768px) 50vw, 100vw' })"
         :alt="image.alt"
         loading="lazy"
         class="block w-full max-h-80 object-contain"

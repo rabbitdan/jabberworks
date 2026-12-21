@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Comic } from "~~/types/content"
+import "~~/assets/css/splide.min.css"
 
 type SplideInstance = {
   mount: () => void

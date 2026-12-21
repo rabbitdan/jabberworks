@@ -14,6 +14,9 @@ const featurePositionClasses: Record<NonNullable<EditorialFeatureImageSection["t
   "bottom-right": "bottom-8 right-2 md:bottom-8 md:right-8",
 }
 
+const { imageAttrs } = useSanityImage()
+const imgAttrs = computed(() => imageAttrs(props.section.image, { widths: [768, 1280, 1920], sizes: "100vw" }))
+
 function getFeatureTextPosition(section: EditorialFeatureImageSection) {
   return featurePositionClasses[section.textPosition || "bottom-left"]
 }
@@ -24,7 +27,7 @@ function getFeatureTextPosition(section: EditorialFeatureImageSection) {
   <section class="relative overflow-hidden">
     <img
       class="h-[26rem] w-full object-cover md:h-[34rem] lg:h-[48rem]"
-      :src="props.section.image.src"
+      v-bind="imgAttrs"
       :alt="props.section.image.alt"
       :loading="props.priority ? 'eager' : 'lazy'"
       :fetchpriority="props.priority ? 'high' : undefined"
